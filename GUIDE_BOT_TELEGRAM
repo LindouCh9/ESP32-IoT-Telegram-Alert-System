@@ -1,0 +1,35 @@
+# Guide de configuration du Bot Telegram et des appels (CallMeBot)
+
+Ce guide explique comment obtenir les identifiants nécessaires (**Token**, **Chat ID** et **nom d'utilisateur**) pour faire fonctionner la passerelle Python (`gateway/relay_server.py`).
+
+---
+
+## Étape 1 : Créer le Bot Telegram avec BotFather
+1. Ouvre l'application **Telegram** et cherche le compte officiel **`@BotFather`** (avec la coche bleue vérifiée).
+2. Envoie la commande **`/start`**, puis **`/newbot`**.
+3. Donne un **nom** à ton bot (ex. `Mon Bot IoT`).
+4. Donne un **identifiant unique** se terminant par `_bot` (ex. `mon_capteur_iot_bot`).
+5. **@BotFather** te donne un **Token API** (exemple : `123456789:ABCdefGHIjklMNOpqrSTUvwxYZ`).  
+   → Copie-le et colle-le dans **`BOT_TOKEN`** dans le fichier `relay_server.py`.
+
+---
+
+## Étape 2 : Démarrer le bot et récupérer ton Chat ID
+1. Clique sur le lien de ton nouveau bot donné par `@BotFather` et appuie sur **Démarrer** (**`/start`**) *(indispensable pour que le bot ait le droit de t'écrire)*.
+2. Cherche ensuite le bot **`@userinfobot`** sur Telegram et envoie-lui **`/start`**.
+3. Il t'affiche ton identifiant numérique (**`Id`**).  
+   → Copie ce numéro et colle-le dans **`CHAT_ID`** dans `relay_server.py`.
+
+---
+
+## Étape 3 : Activer les appels vocaux avec CallMeBot
+1. Dans les paramètres de ton profil Telegram, vérifie que tu as bien défini un **Nom d'utilisateur** (`@ton_username`).
+2. Va dans **Paramètres Telegram > Confidentialité et sécurité > Appels** et règle « Qui peut m'appeler » sur **Tout le monde**.
+3. Sur Telegram, cherche **`@CallMeBot_txtbot`** (ou va sur `://callmebot.com`) et envoie-lui **`/start`** pour autoriser le service à appeler ton compte.
+4. Mets ton **`@ton_username`** dans **`TELEGRAM_USERNAME`** dans le fichier `relay_server.py`.
+
+---
+
+## Étape 4 : Renseigner les paramètres dans les codes
+1. Dans **`gateway/relay_server.py`**, remplace les 3 variables de configuration (`BOT_TOKEN`, `CHAT_ID`, `TELEGRAM_USERNAME`).
+2. Dans **`firmware/esp32_alert_system.ino`**, renseigne le nom de ton Wi-Fi (`WIFI_SSID`), ton mot de passe (`WIFI_PASSWORD`) et l'adresse IP locale de ton PC (`IP_DE_TON_PC`, obtenue via la commande `ipconfig`).
